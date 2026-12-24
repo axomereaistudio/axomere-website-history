@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Live architecture breakdown of AXOMERE’s serverless lead pipeline: Turnstile spam protection, dual Resend emails, D1 backup retries, and Zoho CRM OAuth sync.">
+  <meta name="author" content="Shankol Ayyan">
+  <meta name="theme-color" content="#071126">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <title>Lead Management Automation Case Study | AXOMERE AI STUDIO</title>
+  <link rel="canonical" href="https://axomereaistudio.online/case-study-lead-system.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AXOMERE AI STUDIO">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Lead Management Automation Case Study | AXOMERE AI STUDIO">
+  <meta property="og:description" content="Live architecture breakdown of AXOMERE’s serverless lead pipeline: Turnstile spam protection, dual Resend emails, D1 backup retries, and Zoho CRM OAuth sync.">
+  <meta property="og:url" content="https://axomereaistudio.online/case-study-lead-system.html">
+  <meta property="og:image" content="https://axomereaistudio.online/assets/og-image.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AXOMERE AI STUDIO — Intelligent Systems. Real Business Growth.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Lead Management Automation Case Study | AXOMERE AI STUDIO">
+  <meta name="twitter:description" content="Live architecture breakdown of AXOMERE’s serverless lead pipeline: Turnstile spam protection, dual Resend emails, D1 backup retries, and Zoho CRM OAuth sync.">
+  <meta name="twitter:image" content="https://axomereaistudio.online/assets/og-image.jpg">
+  <meta name="twitter:image:alt" content="AXOMERE AI STUDIO — Intelligent Systems. Real Business Growth.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="theme-init.js?v=v9"></script>
+  <link rel="stylesheet" href="styles.css?v=v9">
+  <link rel="stylesheet" href="motion.css?v=v9">
+  <link rel="stylesheet" href="theme.css?v=v9">
+  <link rel="stylesheet" href="whatsapp-fab.css?v=v9">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Intelligent Lead Management System — Live Architecture Case Study",
+        "description": "How AXOMERE AI STUDIO engineered its own spam-protected, serverless enquiry pipeline connecting a static site, transactional emails, D1 backup, and Zoho CRM.",
+        "author": {
+          "@type": "Person",
+          "name": "Shankol Ayyan"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "AXOMERE AI STUDIO",
+          "url": "https://axomereaistudio.online/"
+        },
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23",
+        "mainEntityOfPage": "https://axomereaistudio.online/case-study-lead-system.html",
+        "image": "https://axomereaistudio.online/assets/og-image.jpg"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://axomereaistudio.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Case Study: Lead Management System",
+            "item": "https://axomereaistudio.online/case-study-lead-system.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="announcement"><span class="pulse"></span> Founding launch rates open · First 3–5 clients <span class="announcement-right">Remote-first · Working worldwide</span></div>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="AXOMERE AI STUDIO home">
+      <span class="brand-mark">A<span class="brand-dot">.</span></span>
+      <span class="brand-name">AXOMERE <small>AI STUDIO</small></span>
+    </a>
+    <div class="header-actions">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false" title="Switch to light mode">
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A8.8 8.8 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">☰</button>
+    </div>
+    <nav id="main-nav" class="nav-links" aria-label="Main navigation">
+      <a href="services.html">Services</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="case-study-lead-system.html">Case study</a>
+      <a href="index.html#process">How it works</a>
+      <a class="nav-cta" href="index.html#contact">Get a free audit <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main id="main-content" class="section-wrap cs-main">
+    <div class="eyebrow"><span class="eyebrow-line"></span> CASE STUDY 01 · INTERNAL PRODUCTION SYSTEM</div>
+    <h1 class="cs-title">Intelligent Lead Management System</h1>
+    <p class="cs-lead">Before building automation systems for clients, we automated our own front door. This is the exact architecture running AXOMERE AI STUDIO’s website enquiry workflow—designed for reliability, security, and low operating cost.</p>
+
+    <div class="cs-badge-row">
+      <span class="cs-badge">Live &amp; Verified</span>
+      <span class="cs-badge cs-badge-muted">Serverless Edge</span>
+      <span class="cs-badge cs-badge-muted">Security-First</span>
+      <span class="cs-badge cs-badge-muted">Free-Tier Friendly</span>
+    </div>
+
+    <div class="cs-meta-grid" aria-label="Project overview">
+      <div class="cs-meta-card"><small>Project type</small><b>AXOMERE internal production build</b></div>
+      <div class="cs-meta-card"><small>Core stack</small><b>Static HTML/JS · Edge API · Resend · Zoho CRM</b></div>
+      <div class="cs-meta-card"><small>Bot protection</small><b>Cloudflare Turnstile + honeypot + CORS</b></div>
+      <div class="cs-meta-card"><small>Operating profile</small><b>Zero always-on servers; lean cloud footprint</b></div>
+    </div>
+
+    <section class="cs-section">
+      <h2>1. The problem we wanted to eliminate</h2>
+      <p>Even a small service business loses leads when website forms rely on brittle mail plugins or manual tracking. We wanted to solve five everyday failure points from day one:</p>
+      <ul>
+        <li><strong>Unfiltered bot spam</strong> flooding the business inbox and creating junk CRM records.</li>
+        <li><strong>Slow first responses</strong> when prospects submit a request outside working hours.</li>
+        <li><strong>Manual copy-pasting</strong> of contact details, industry, and project context into a CRM.</li>
+        <li><strong>Untracked pipeline stages</strong> where new enquiries land with blank statuses and get forgotten.</li>
+        <li><strong>Unnecessary infrastructure bloat</strong> from paying for idle servers before lead volume justifies them.</li>
+      </ul>
+    </section>
+
+    <section class="cs-section">
+      <h2>2. End-to-end architecture</h2>
+      <p>Every enquiry moves through six sequential stages, with security verification happening <em>before</em> any email is sent or any CRM record is created.</p>
+      <figure class="cs-diagram-wrap" id="interactive-pipeline" aria-label="Interactive architecture diagram">
+        <div class="sim-toolbar">
+          <div class="sim-toolbar-actions">
+            <button type="button" class="sim-btn sim-btn-primary" id="cs-sim-run">Simulate a lead <span aria-hidden="true">▶</span></button>
+            <button type="button" class="sim-btn sim-btn-ghost" id="cs-sim-retry">Test CRM retry</button>
+          </div>
+          <span class="sim-demo-tag">Browser-only demo · no real email or CRM write</span>
+        </div>
+        <svg viewBox="0 0 860 190" role="img" aria-label="Animated architecture flow from Website Form to Turnstile Check, Cloudflare Worker API, D1 Backup DB, Dual Resend Emails, Zoho CRM v8 API, and 10-Stage Sales Pipeline" class="cs-diagram" id="cs-diagram-svg">
+          <defs>
+            <linearGradient id="axCard" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#10284b"/>
+              <stop offset="100%" stop-color="#09172e"/>
+            </linearGradient>
+            <marker id="axArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#16d7e8"/>
+            </marker>
+            <marker id="axArrowMint" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#63e7cb"/>
+            </marker>
+          </defs>
+
+          <!-- Static base connector tracks -->
+          <path id="edge-form-ts" class="svg-edge" d="M 132 95 L 156 95" fill="none" stroke="#16d7e8" stroke-opacity="0.45" stroke-width="2" marker-end="url(#axArrow)"/>
+          <path id="edge-ts-worker" class="svg-edge" d="M 280 95 L 304 95" fill="none" stroke="#16d7e8" stroke-opacity="0.45" stroke-width="2" marker-end="url(#axArrow)"/>
+          <path id="edge-worker-d1" class="svg-edge" d="M 434 78 L 464 42" fill="none" stroke="#63e7cb" stroke-opacity="0.5" stroke-width="2" marker-end="url(#axArrowMint)"/>
+          <path id="edge-worker-email" class="svg-edge" d="M 434 95 L 464 95" fill="none" stroke="#16d7e8" stroke-opacity="0.45" stroke-width="2" marker-end="url(#axArrow)"/>
+          <path id="edge-worker-zoho" class="svg-edge" d="M 434 112 L 464 148" fill="none" stroke="#5c8cff" stroke-opacity="0.55" stroke-width="2" marker-end="url(#axArrow)"/>
+          <path id="edge-zoho-pipe" class="svg-edge" d="M 632 148 L 662 148" fill="none" stroke="#16d7e8" stroke-opacity="0.45" stroke-width="2" marker-end="url(#axArrow)"/>
+          <path id="edge-d1-retry" class="svg-edge svg-edge-retry" d="M 632 42 L 756 42 L 756 117" fill="none" stroke="#63e7cb" stroke-opacity="0.65" stroke-width="1.75" stroke-dasharray="5 5" marker-end="url(#axArrowMint)"/>
+
+          <!-- Ambient CSS glowing pulse overlays -->
+          <path class="svg-beam beam-1" d="M 132 95 L 156 95" fill="none" stroke="#16d7e8" stroke-width="2.5" stroke-linecap="round"/>
+          <path class="svg-beam beam-2" d="M 280 95 L 304 95" fill="none" stroke="#16d7e8" stroke-width="2.5" stroke-linecap="round"/>
+          <path class="svg-beam beam-3" d="M 434 78 L 464 42" fill="none" stroke="#63e7cb" stroke-width="2.5" stroke-linecap="round"/>
+          <path class="svg-beam beam-3" d="M 434 95 L 464 95" fill="none" stroke="#16d7e8" stroke-width="2.5" stroke-linecap="round"/>
+          <path class="svg-beam beam-3" d="M 434 112 L 464 148" fill="none" stroke="#7aa6ff" stroke-width="2.5" stroke-linecap="round"/>
+          <path class="svg-beam beam-4" d="M 632 148 L 662 148" fill="none" stroke="#16d7e8" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="748" y="83" text-anchor="end" class="svg-retry-label" fill="#89a8c9" font-size="9.5" font-family="DM Sans, Arial, sans-serif">Cron retry (15m)</text>
+
+          <!-- Node 01: Website Form -->
+          <g class="svg-node" id="node-intake">
+            <rect class="node-box" x="10" y="55" width="122" height="80" rx="14" fill="url(#axCard)" stroke="#16d7e8" stroke-opacity="0.45" stroke-width="1.5"/>
+            <text x="71" y="80" text-anchor="middle" fill="#16d7e8" font-size="9.5" font-weight="700" font-family="DM Sans, Arial, sans-serif">01 · INTAKE</text>
+            <text x="71" y="99" text-anchor="middle" fill="#f4f7ff" font-size="12" font-weight="700" font-family="Manrope, Arial, sans-serif">Website Form</text>
+            <text class="node-status" id="st-intake" x="71" y="121" text-anchor="middle" fill="#8fa6cb" font-size="9.5" font-weight="600" font-family="DM Sans, Arial, sans-serif">Ready</text>
+          </g>
+
+          <!-- Node 02: Turnstile -->
+          <g class="svg-node" id="node-turnstile">
+            <rect class="node-box" x="158" y="55" width="122" height="80" rx="14" fill="url(#axCard)" stroke="#5c8cff" stroke-opacity="0.5" stroke-width="1.5"/>
+            <text x="219" y="80" text-anchor="middle" fill="#7aa6ff" font-size="9.5" font-weight="700" font-family="DM Sans, Arial, sans-serif">02 · VERIFY</text>
+            <text x="219" y="99" text-anchor="middle" fill="#f4f7ff" font-size="12" font-weight="700" font-family="Manrope, Arial, sans-serif">Turnstile</text>
+            <text class="node-status" id="st-turnstile" x="219" y="121" text-anchor="middle" fill="#8fa6cb" font-size="9.5" font-weight="600" font-family="DM Sans, Arial, sans-serif">Idle</text>
+          </g>
+
+          <!-- Node 03: CF Worker -->
+          <g class="svg-node" id="node-worker">
+            <rect class="node-box" x="306" y="55" width="128" height="80" rx="14" fill="url(#axCard)" stroke="#16d7e8" stroke-opacity="0.65" stroke-width="1.5"/>
+            <text x="370" y="80" text-anchor="middle" fill="#16d7e8" font-size="9.5" font-weight="700" font-family="DM Sans, Arial, sans-serif">03 · EDGE API</text>
+            <text x="370" y="99" text-anchor="middle" fill="#f4f7ff" font-size="12" font-weight="700" font-family="Manrope, Arial, sans-serif">CF Worker</text>
+            <text class="node-status" id="st-worker" x="370" y="121" text-anchor="middle" fill="#8fa6cb" font-size="9.5" font-weight="600" font-family="DM Sans, Arial, sans-serif">Idle</text>
+          </g>
+
+          <!-- Node 04: D1 Backup DB -->
+          <g class="svg-node" id="node-d1">
+            <rect class="node-box" x="466" y="16" width="166" height="50" rx="11" fill="url(#axCard)" stroke="#63e7cb" stroke-opacity="0.5" stroke-width="1.5"/>
+            <text x="549" y="37" text-anchor="middle" fill="#f4f7ff" font-size="11.5" font-weight="700" font-family="Manrope, Arial, sans-serif">04 · D1 Backup DB</text>
+            <text class="node-status" id="st-d1" x="549" y="55" text-anchor="middle" fill="#8fa6cb" font-size="9.2" font-weight="600" font-family="DM Sans, Arial, sans-serif">Standby</text>
+          </g>
+
+          <!-- Node 05: Dual Resend Emails -->
+          <g class="svg-node" id="node-email">
+            <rect class="node-box" x="466" y="70" width="166" height="50" rx="11" fill="url(#axCard)" stroke="#16d7e8" stroke-opacity="0.45" stroke-width="1.5"/>
+            <text x="549" y="91" text-anchor="middle" fill="#f4f7ff" font-size="11.5" font-weight="700" font-family="Manrope, Arial, sans-serif">05 · Dual Resend Emails</text>
+            <text class="node-status" id="st-email" x="549" y="109" text-anchor="middle" fill="#8fa6cb" font-size="9.2" font-weight="600" font-family="DM Sans, Arial, sans-serif">Standby</text>
+          </g>
+
+          <!-- Node 06: Zoho CRM v8 API -->
+          <g class="svg-node" id="node-zoho">
+            <rect class="node-box" x="466" y="124" width="166" height="50" rx="11" fill="url(#axCard)" stroke="#5c8cff" stroke-opacity="0.5" stroke-width="1.5"/>
+            <text x="549" y="145" text-anchor="middle" fill="#f4f7ff" font-size="11.5" font-weight="700" font-family="Manrope, Arial, sans-serif">06 · Zoho CRM v8 API</text>
+            <text class="node-status" id="st-zoho" x="549" y="163" text-anchor="middle" fill="#8fa6cb" font-size="9.2" font-weight="600" font-family="DM Sans, Arial, sans-serif">Standby</text>
+          </g>
+
+          <!-- Node 07: 10-Stage Sales Pipeline -->
+          <g class="svg-node" id="node-pipeline">
+            <rect class="node-box" x="664" y="124" width="184" height="50" rx="11" fill="url(#axCard)" stroke="#16d7e8" stroke-opacity="0.55" stroke-width="1.5"/>
+            <text x="756" y="145" text-anchor="middle" fill="#f4f7ff" font-size="11.5" font-weight="700" font-family="Manrope, Arial, sans-serif">10-Stage Sales Pipeline</text>
+            <text class="node-status" id="st-pipeline" x="756" y="163" text-anchor="middle" fill="#8fa6cb" font-size="9.2" font-weight="600" font-family="DM Sans, Arial, sans-serif">Awaiting lead</text>
+          </g>
+
+          <!-- Dynamic JS traveling packets layer -->
+          <g id="svg-packet-layer" aria-hidden="true"></g>
+        </svg>
+        <div class="sim-log" id="cs-sim-log" role="status" aria-live="polite">
+          <span class="sim-log-dot" aria-hidden="true"></span>
+          <span id="cs-sim-log-text">Click <strong>Simulate a lead</strong> to watch a sample enquiry move through every live check—or <strong>Test CRM retry</strong> to see D1 auto-recovery.</span>
+        </div>
+        <figcaption>Live intake flow running AXOMERE AI STUDIO: validation and bot verification run before backup, email delivery, and CRM sync.</figcaption>
+      </figure>
+      <div class="cs-flow">
+        <article class="cs-flow-step">
+          <span class="cs-step-num">STEP 01</span>
+          <h3>Website Enquiry Form</h3>
+          <p>Lightweight HTML/JS form collects name, email, company, industry, requested service, business challenge, and privacy consent—with a hidden honeypot field.</p>
+        </article>
+        <article class="cs-flow-step">
+          <span class="cs-step-num">STEP 02</span>
+          <h3>Turnstile Verification</h3>
+          <p>Cloudflare Turnstile issues a single-use browser token. The edge API validates token success, authorized hostname, and expected action server-side.</p>
+        </article>
+        <article class="cs-flow-step">
+          <span class="cs-step-num">STEP 03</span>
+          <h3>Serverless Edge API</h3>
+          <p>A JavaScript serverless endpoint enforces origin rules, payload size limits, rate checks, strict field validation, and HTML escaping before calling downstream APIs.</p>
+        </article>
+        <article class="cs-flow-step">
+          <span class="cs-step-num">STEP 04</span>
+          <h3>Internal Alert Email</h3>
+          <p>Resend delivers a structured HTML + plain-text lead brief from a verified sending domain directly to our business inbox, with Reply-To set to the prospect.</p>
+        </article>
+        <article class="cs-flow-step">
+          <span class="cs-step-num">STEP 05</span>
+          <h3>Customer Acknowledgement</h3>
+          <p>A branded confirmation email (with plain-text fallback) is sent to the prospect with Reply-To set to our official studio email and a daily idempotency key.</p>
+        </article>
+        <article class="cs-flow-step">
+          <span class="cs-step-num">STEP 06</span>
+          <h3>Zoho CRM &amp; Pipeline</h3>
+          <p>An OAuth 2.0 direct integration creates a lead record explicitly set to <strong>New Lead</strong>, feeding a 10-stage sales pipeline from Qualification to Closed Won.</p>
+        </article>
+      </div>
+      <div class="cs-callout">
+        <strong>Architecture decision:</strong> Instead of chaining live website intake through a separate visual automation tool that could add failure points or duplicate leads, the serverless API handles intake directly. Visual automation workflows (such as n8n) are reserved for post-intake tasks like reminders, AI qualification, and reporting.
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <h2>3. Security and reliability safeguards</h2>
+      <p>Public lead endpoints are frequently targeted by automated scripts. These safeguards are active on the production flow:</p>
+      <div class="cs-table-wrap">
+        <table class="cs-table">
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Control implemented</th>
+              <th>Why it matters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Browser &amp; framing</strong></td>
+              <td>Strict Content Security Policy (CSP), HSTS, <code>X-Frame-Options: DENY</code>, <code>nosniff</code>, and Referrer-Policy</td>
+              <td>Limits script execution to authorized origins and protects visitors against clickjacking and unsafe content sniffing.</td>
+            </tr>
+            <tr>
+              <td><strong>Bot protection</strong></td>
+              <td>Server-side Turnstile verification + hidden honeypot field</td>
+              <td>Requests missing a valid, hostname-matched, action-matched token are rejected before email or CRM calls run.</td>
+            </tr>
+            <tr>
+              <td><strong>Input hygiene</strong></td>
+              <td>Content-Length &amp; byte-size cap, strict field validation, line-break stripping, HTML escaping</td>
+              <td>Blocks oversized payloads and prevents malformed headers or injected HTML inside internal notification emails.</td>
+            </tr>
+            <tr>
+              <td><strong>Abuse throttling</strong></td>
+              <td>Best-effort per-isolate IP rate limiting returning HTTP <code>429</code></td>
+              <td>Slows rapid burst scripts inside the same edge isolate at zero additional hosting cost.</td>
+            </tr>
+            <tr>
+              <td><strong>Duplicate control</strong></td>
+              <td>SHA-256 hashed recipient email + UTC date idempotency key</td>
+              <td>Suppresses repeated automatic confirmation emails to the same address within the daily idempotency window.</td>
+            </tr>
+            <tr>
+              <td><strong>Secrets &amp; isolation</strong></td>
+              <td>Encrypted runtime secrets + isolated email/CRM error handling</td>
+              <td>API credentials never touch browser code. If an acknowledgement or CRM call fails, timeouts and safe logging keep errors contained.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <h2>4. What we tested and verified</h2>
+      <p>Rather than assuming the pipeline worked, we ran direct end-to-end checks on the live site and API:</p>
+      <div class="cs-checklist">
+        <div class="cs-check-item"><span>✓</span><span>Legitimate enquiry submission triggers the confirmation message, internal email alert, customer acknowledgement, and CRM record.</span></div>
+        <div class="cs-check-item"><span>✓</span><span>Direct POST requests sent without a Turnstile token are blocked at the edge with HTTP <code>400</code>.</span></div>
+        <div class="cs-check-item"><span>✓</span><span>API-created leads automatically land in Zoho CRM with the explicit <strong>New Lead</strong> status instead of a blank field.</span></div>
+        <div class="cs-check-item"><span>✓</span><span>OAuth token caching avoids unnecessary token requests and retries cleanly once on token expiry.</span></div>
+        <div class="cs-check-item"><span>✓</span><span>Lead-to-deal conversion tested inside a custom 10-stage sales pipeline from Qualification through Closed stages.</span></div>
+        <div class="cs-check-item"><span>✓</span><span>Public contact email works via <code>mailto:</code> on mobile and includes one-click copy buttons for desktop visitors.</span></div>
+      </div>
+      <div class="cs-callout">
+        <strong>Transparency note:</strong> This is AXOMERE AI STUDIO’s own live internal system—not a paid third-party client deployment. We do not publish invented testimonials, fabricated savings percentages, or unverified revenue claims.
+      </div>
+    </section>
+
+    <section class="cs-section">
+      <h2>5. Planned next-stage upgrades</h2>
+      <p>Shipping a clean working foundation first lets real usage drive later upgrades. Planned next improvements include:</p>
+      <ul>
+        <li><strong>Dedicated CRM field mapping:</strong> <em>(Durable D1 backup and scheduled 15-minute CRM retry logic are now live.)</em> Next up is richer structured field mapping for Lead Source, Priority, and Follow-up Date.</li>
+        <li><strong>Dedicated CRM field mapping:</strong> Splitting industry, requested service, business challenge, and follow-up date out of the lead description into structured fields with duplicate detection.</li>
+        <li><strong>Post-intake automation:</strong> Adding human-reviewed AI enquiry summaries, automated follow-up reminders, and weekly pipeline reporting via n8n once enquiry volume warrants it.</li>
+      </ul>
+    </section>
+
+    <section class="cs-cta-box" aria-label="Request a workflow review">
+      <div>
+        <h2>Want a connected lead system for your business?</h2>
+        <p>We adapt this exact pattern—tailored to your existing website, inbox, CRM, or spreadsheets—without forcing unnecessary software subscriptions.</p>
+      </div>
+      <a class="button button-primary" href="index.html?plan=Lead%20%26%20CRM%20System%20(%24449)&amp;service=Lead%20capture%20and%20follow-up#contact">Build mine ($449 launch rate) <span>↗</span></a>
+    </section>
+
+    <div class="legal-back">
+      <a class="text-link" href="index.html">← Back to home</a>
+      <a class="inline-link" href="services.html">Explore all services →</a>
+    </div>
+  </main>
+
+    <footer class="site-footer">
+    <div class="section-wrap footer-main">
+      <div class="footer-brand-group">
+        <a class="brand footer-brand" href="index.html"><span class="brand-mark">A<span class="brand-dot">.</span></span><span class="brand-name">AXOMERE <small>AI STUDIO</small></span></a>
+        <p>Intelligent Systems. Real Business Growth.</p>
+        <div class="email-action-row"><a class="email-link footer-email" href="mailto:axomereaistudio@gmail.com">axomereaistudio@gmail.com</a><button class="copy-email-btn copy-email-btn-sm" type="button" data-copy-email="axomereaistudio@gmail.com" aria-label="Copy email address axomereaistudio@gmail.com">Copy</button><span class="copy-feedback" role="status" aria-live="polite"></span></div>
+        <a class="footer-wa-link" href="https://wa.me/923401313333" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.94 9.94 0 0 0-8.6 14.92L2 22l5.25-1.38A9.94 9.94 0 1 0 12.04 2zm5.79 14.07c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.38-.15-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.42c.27-.29.59-.37.78-.37h.56c.18 0 .42-.07.66.5.24.59.83 2.02.9 2.17.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.29.15.47.12.64-.07.17-.2.73-.85.93-1.14.2-.3.39-.25.66-.15.27.1 1.71.8 2 .95.29.15.49.22.56.34.07.12.07.7-.17 1.38z"/></svg><span>WhatsApp Owner: +92 340 131 3333</span></a>
+      </div>
+      <div class="footer-links">
+        <a href="services.html">Services</a>
+        <a href="index.html#pricing">Pricing</a>
+        <a href="case-study-lead-system.html">Case Study</a>
+        <a href="index.html#faq">FAQ</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+    <div class="section-wrap footer-bottom">
+      <span>© <span id="year"></span> AXOMERE AI STUDIO. All rights reserved.</span>
+      <span>Independent business · Jaffarabad, Balochistan, Pakistan · Remote-first</span>
+    </div>
+  </footer>
+  <script src="script.js?v=v9" defer></script>
+  <script src="motion.js?v=v9" defer></script>
+  <script src="whatsapp-fab.js?v=v9" defer></script>
+</body>
+</html>

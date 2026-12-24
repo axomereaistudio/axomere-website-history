@@ -1,0 +1,1 @@
+(function(){try{var s=localStorage.getItem('axomere-theme');var t=(s==='light'||s==='dark')?s:'dark';document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='light'?'#f4f7fc':'#071126');}catch(_){document.documentElement.setAttribute('data-theme','dark');}})();

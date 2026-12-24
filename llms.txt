@@ -1,0 +1,23 @@
+# AXOMERE AI STUDIO
+
+> Independent AI automation and systems integration studio helping growing businesses replace repetitive manual work with reliable, human-in-control automation.
+
+- Website: https://axomereaistudio.online/
+- Contact: axomereaistudio@gmail.com
+- Owner: Shankol Ayyan (independent business)
+- Location: Jaffarabad, Balochistan, Pakistan (remote-first, serving clients worldwide)
+
+## Core Pages
+- [Home & Founding Launch Rates](https://axomereaistudio.online/): Studio overview, services summary, Stage 1 founding launch pricing, FAQ, and free workflow review form.
+- [AI Automation Services](https://axomereaistudio.online/services.html): Detailed breakdown of 8 service lines, supported tools (n8n, Cloudflare Workers, Turnstile, Resend, Zoho CRM, HubSpot, Google Sheets, REST APIs), and scope rules.
+- [Case Study: Intelligent Lead Management System](https://axomereaistudio.online/case-study-lead-system.html): Architecture breakdown of AXOMERE's own live production enquiry pipeline with Turnstile validation, dual transactional emails, daily idempotency, D1 backup + retry, and Zoho CRM OAuth integration.
+- [Privacy Policy](https://axomereaistudio.online/privacy.html): Data collection, service providers, Cloudflare D1 backup disclosure, and 12-month inactive enquiry retention policy.
+- [Terms of Service](https://axomereaistudio.online/terms.html): Website and service terms.
+
+## Founding Launch Rates (USD, Fixed Scope — First 3–5 Clients)
+- Quick Workflow Pilot: $199 one-time (100% upfront; 1 workflow, up to 2 connected tools, 4–6 business days).
+- Lead & CRM System (Most Popular): $449 one-time (50% deposit; website form, Turnstile, dual emails, CRM sync, follow-up alert, docs, 7–10 business days).
+- AI Knowledge Assistant: From $699 one-time (50% deposit; 1 grounded FAQ/RAG assistant with lead capture and human escalation, 10–14 business days).
+- Custom Multi-System: From $1,200+ (quoted post-audit; 3+ workflows, document extraction, or custom APIs).
+- Optional Care Plans: Care Basic $79/month (1.5 hr cap) · Care Growth $199/month (4 hr cap).
+- All third-party subscriptions and API usage remain billed directly to client accounts. PKR-equivalent quotes available for Pakistani businesses.
